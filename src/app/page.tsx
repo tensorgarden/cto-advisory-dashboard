@@ -755,6 +755,21 @@ function DiligenceFindingCard({ finding }: { finding: DueDiligenceFinding }) {
                     ).toLocaleDateString("en-US")}`
                   : "tabletop not yet run"} ·{" "}
                 {finding.incidentResponseReadinessEvidence.evidenceArtifact}
+                <ul className="mt-1 list-disc space-y-1 pl-4">
+                  {finding.incidentResponseReadinessEvidence.followUpActions.map(
+                    (action) => (
+                      <li key={action.title}>
+                        {action.title} · {action.owner} ·{" "}
+                        {action.status.replaceAll("_", " ")} · due{" "}
+                        {new Date(action.dueDate).toLocaleDateString("en-US", {
+                          month: "short",
+                          day: "numeric",
+                          year: "numeric",
+                        })} · {action.evidenceArtifact}
+                      </li>
+                    )
+                  )}
+                </ul>
               </dd>
             </div>
           )}

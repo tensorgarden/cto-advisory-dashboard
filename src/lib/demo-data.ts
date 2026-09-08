@@ -767,11 +767,29 @@ export const demoDueDiligenceFindings: DueDiligenceFinding[] = [
       lastTabletopDate: null,
       evidenceArtifact:
         "Incident response plan draft with named incident commander, customer notification timeline, and tabletop exercise schedule",
+      followUpActions: [
+        {
+          title: "Extend frontend and data-platform on-call coverage",
+          owner: "Engineering Ops",
+          dueDate: "2026-06-18",
+          status: "in_progress",
+          evidenceArtifact:
+            "Published on-call matrix with escalation acknowledgements",
+        },
+        {
+          title: "Complete the cross-team outage tabletop and close findings",
+          owner: "Director of Engineering Operations",
+          dueDate: "2026-06-27",
+          status: "open",
+          evidenceArtifact:
+            "Tabletop action register with owners and closure evidence",
+        },
+      ],
     },
     recommendation:
-      "Extend on-call rotation to one frontend and one data-platform engineer per week. Define severity levels and escalation policies in a shared runbook. Name an incident commander, publish the customer-notification timeline, and run a tabletop exercise within 30 days; measure actual restoration against the 4-hour RTO and 1-hour RPO.",
+      "Extend on-call rotation to one frontend and one data-platform engineer per week. Define severity levels and escalation policies in a shared runbook. Name an incident commander, publish the customer-notification timeline, and run a tabletop exercise within 30 days. Track every exercise finding as an owned corrective action with a due date and closure evidence; do not mark readiness tested until the action register is closed. Measure actual restoration against the 4-hour RTO and 1-hour RPO.",
     executiveOwner: "Director of Engineering Operations",
-    evidenceArtifact: "On-call coverage matrix, escalation policy, incident response plan with named commander and customer-notification timeline, and signed recovery/tabletop-exercise result with RTO/RPO measurements",
+    evidenceArtifact: "On-call coverage matrix, escalation policy, incident response plan with named commander and customer-notification timeline, tabletop corrective-action register, and signed recovery/tabletop-exercise result with RTO/RPO measurements",
     estimatedRemediationCostUsd: 7000,
     estimatedAnnualRevenueAtRiskUsd: 150000,
     targetRemediationDate: "2026-07-02",

@@ -235,12 +235,23 @@ export type IncidentResponseReadinessStatus =
   | "drafted"
   | "tested";
 
+export type IncidentResponseFollowUpStatus = "open" | "in_progress" | "closed";
+
+export interface IncidentResponseFollowUpAction {
+  title: string;
+  owner: string;
+  dueDate: string;
+  status: IncidentResponseFollowUpStatus;
+  evidenceArtifact: string;
+}
+
 export interface IncidentResponseReadinessEvidence {
   status: IncidentResponseReadinessStatus;
   incidentCommander: string | null;
   customerNotificationSlaMinutes: number | null;
   lastTabletopDate: string | null;
   evidenceArtifact: string;
+  followUpActions: IncidentResponseFollowUpAction[];
 }
 
 export interface DueDiligenceFinding {

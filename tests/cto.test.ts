@@ -14,6 +14,7 @@ import type {
   DataroomStatus,
   DataProcessingAgreementStatus,
   DataRetentionScheduleStatus,
+  IncidentResponseFollowUpStatus,
   IncidentResponseReadinessStatus,
   DueDiligenceDomain,
   InvestorMateriality,
@@ -1131,5 +1132,53 @@ describe('Incident response readiness', () => {
     expect([ 'open', 'mitigating' ]).toContain(finding.status);
     expect(finding.dataroomStatus).not.toBe('ready');
     expect(proof).toMatch(/incident response|tabletop/);
+  });
+
+  it('tracks post-incident corrective actions instead of treating a tabletop as closure', () => {
+    const finding = demoDueDiligenceFindings.find(
+      (f) => f.domain === 'operational_resilience'
+    );
+
+    expect(finding).toBeDefined();
+    if (!finding) return;
+
+    const evidence = finding.incidentResponseReadinessEvidence;
+    expect(evidence).toBeDefined();
+    if (!evidence) return;
+
+    const followUpActions = evidence.followUpActions;
+
+    const validStatuses: IncidentResponseFollowUpStatus[] = [
+      'open',
+      'in_progress',
+      'closed',
+    ];
+    expect(followUpActions.length).toBeGreaterThan(0);
+    for (const action of followUpActions) {
+      expect(action.title.length).toBeGreaterThan(10);
+      expect(action.owner.length).toBeGreaterThan(2);
+      expect(Number.isNaN(Date.parse(action.dueDate))).toBe(false);
+      expect(validStatuses).toContain(action.status);
+      expect(action.evidenceArtifact.length).toBeGreaterThan(15);
+    }
+  });
+
+  it('keeps open corrective actions in active investor review', () => {
+    const finding = demoDueDiligenceFindings.find(
+      (f) => f.domain === 'operational_resilience'
+    );
+
+    expect(finding).toBeDefined();
+    if (!finding) return;
+
+    const evidence = finding.incidentResponseReadinessEvidence;
+    expect(evidence).toBeDefined();
+    if (!evidence) return;
+
+    const followUpActions = evidence.followUpActions;
+
+    expect(followUpActions.some((action) => action.status !== 'closed')).toBe(true);
+    expect([ 'open', 'mitigating' ]).toContain(finding.status);
+    expect(finding.dataroomStatus).not.toBe('ready');
   });
 });
