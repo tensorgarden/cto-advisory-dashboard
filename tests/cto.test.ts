@@ -14,6 +14,7 @@ import type {
   DataroomStatus,
   DataProcessingAgreementStatus,
   DataRetentionScheduleStatus,
+  DataroomSection,
   IncidentResponseFollowUpStatus,
   IncidentResponseReadinessStatus,
   DueDiligenceDomain,
@@ -1180,5 +1181,29 @@ describe('Incident response readiness', () => {
     expect(followUpActions.some((action) => action.status !== 'closed')).toBe(true);
     expect([ 'open', 'mitigating' ]).toContain(finding.status);
     expect(finding.dataroomStatus).not.toBe('ready');
+  });
+});
+
+
+describe("Dataroom navigation", () => {
+  it("maps every diligence finding to a distinct investor-facing section", () => {
+    const expectedSections: DataroomSection[] = [
+      "Engineering / Delivery",
+      "Architecture / Vendors",
+      "Security / Supply Chain",
+      "Data / AI Governance",
+      "Operations / Resilience",
+      "Governance / Leadership",
+      "Legal / Intellectual Property",
+    ];
+    const actualSections = demoDueDiligenceFindings.map(
+      (finding) => finding.dataroomSection
+    );
+
+    expect(actualSections).toHaveLength(demoDueDiligenceFindings.length);
+    expect(new Set(actualSections)).toEqual(new Set(expectedSections));
+    for (const section of actualSections) {
+      expect(section).not.toMatch(/tbd|general/i);
+    }
   });
 });

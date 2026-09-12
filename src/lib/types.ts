@@ -92,6 +92,15 @@ export type InvestorMateriality = "blocking" | "watchlist" | "low";
 
 export type DataroomStatus = "missing" | "partial" | "ready";
 
+export type DataroomSection =
+  | "Engineering / Delivery"
+  | "Architecture / Vendors"
+  | "Security / Supply Chain"
+  | "Data / AI Governance"
+  | "Operations / Resilience"
+  | "Governance / Leadership"
+  | "Legal / Intellectual Property";
+
 export type VendorExitReadiness = "missing" | "planned" | "tested";
 
 export type VendorContractTransferStatus =
@@ -265,6 +274,7 @@ export interface DueDiligenceFinding {
   boardReadyUpdate: string;
   investorMateriality: InvestorMateriality;
   dataroomStatus: DataroomStatus;
+  dataroomSection: DataroomSection;
   criticalVendorDependency: CriticalVendorDependency | null;
   keyPersonDependency: KeyPersonDependency | null;
   recoveryExerciseEvidence: RecoveryExerciseEvidence | null;

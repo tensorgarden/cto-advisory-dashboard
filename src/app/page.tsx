@@ -576,6 +576,10 @@ function DiligenceFindingCard({ finding }: { finding: DueDiligenceFinding }) {
         </div>
         <dl className="mt-2 space-y-1">
           <div className="flex gap-2">
+            <dt className="min-w-20 font-semibold text-slate-500">Section</dt>
+            <dd>{finding.dataroomSection}</dd>
+          </div>
+          <div className="flex gap-2">
             <dt className="min-w-20 font-semibold text-slate-500">Owner</dt>
             <dd>{finding.executiveOwner}</dd>
           </div>
