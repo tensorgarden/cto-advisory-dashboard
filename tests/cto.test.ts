@@ -13,6 +13,8 @@ import type {
   ComplianceCertificationStatus,
   DataroomStatus,
   DataProcessingAgreementStatus,
+  DataroomAccessReviewStatus,
+  DataroomAuditLogCoverage,
   DataRetentionScheduleStatus,
   DataroomSection,
   IncidentResponseFollowUpStatus,
@@ -1184,6 +1186,73 @@ describe('Incident response readiness', () => {
   });
 });
 
+
+describe("Investor data-room access review", () => {
+  it("makes external viewer permissions and access-log coverage evidence-backed", () => {
+    const accessRecords = demoDueDiligenceFindings.filter(
+      (finding) => finding.dataroomAccessReviewEvidence !== null
+    );
+    const validStatuses: DataroomAccessReviewStatus[] = [
+      "not_reviewed",
+      "partial",
+      "verified",
+    ];
+    const validAuditCoverage: DataroomAuditLogCoverage[] = [
+      "none",
+      "partial",
+      "complete",
+    ];
+
+    expect(accessRecords.length).toBeGreaterThan(0);
+    for (const finding of accessRecords) {
+      const evidence = finding.dataroomAccessReviewEvidence;
+      expect(finding.domain).toBe("security_supply_chain");
+      expect(evidence).not.toBeNull();
+      if (!evidence) continue;
+
+      expect(evidence.platform.toLowerCase()).toMatch(/vdr|data room/);
+      expect(Number.isInteger(evidence.externalViewerCount)).toBe(true);
+      expect(Number.isInteger(evidence.readOnlyViewerCount)).toBe(true);
+      expect(evidence.externalViewerCount).toBeGreaterThan(0);
+      expect(evidence.readOnlyViewerCount).toBeGreaterThanOrEqual(0);
+      expect(evidence.readOnlyViewerCount).toBeLessThanOrEqual(
+        evidence.externalViewerCount
+      );
+      expect(validStatuses).toContain(evidence.status);
+      expect(validAuditCoverage).toContain(evidence.auditLogCoverage);
+      expect(evidence.lastReviewDate).not.toBeNull();
+      expect(Number.isNaN(Date.parse(evidence.lastReviewDate ?? ""))).toBe(false);
+      expect(evidence.evidenceArtifact.toLowerCase()).toMatch(
+        /permission|watermark|expiring|access.?log/
+      );
+      if (evidence.status === "verified") {
+        expect(evidence.readOnlyViewerCount).toBe(evidence.externalViewerCount);
+        expect(evidence.auditLogCoverage).toBe("complete");
+      }
+    }
+  });
+
+  it("keeps partial data-room access controls out of ready status", () => {
+    const incompleteReviews = demoDueDiligenceFindings.filter((finding) => {
+      const evidence = finding.dataroomAccessReviewEvidence;
+      return evidence !== null && evidence.status !== "verified";
+    });
+
+    expect(incompleteReviews.length).toBeGreaterThan(0);
+    for (const finding of incompleteReviews) {
+      const evidence = finding.dataroomAccessReviewEvidence;
+      expect(evidence).not.toBeNull();
+      if (!evidence) continue;
+
+      const proof =
+        `${finding.recommendation} ${finding.evidenceArtifact} ${evidence.evidenceArtifact}`.toLowerCase();
+
+      expect(["open", "mitigating"]).toContain(finding.status);
+      expect(finding.dataroomStatus).not.toBe("ready");
+      expect(proof).toMatch(/vdr|permission|access.?log|watermark|expiring/);
+    }
+  });
+});
 
 describe("Dataroom navigation", () => {
   it("maps every diligence finding to a distinct investor-facing section", () => {

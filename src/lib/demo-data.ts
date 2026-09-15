@@ -519,6 +519,7 @@ export const demoDueDiligenceFindings: DueDiligenceFinding[] = [
     complianceCertificationEvidence: null,
     intellectualPropertyAssignmentEvidence: null,
     dataProcessingAgreementEvidence: null,
+    dataroomAccessReviewEvidence: null,
     productionAccessAuditEvidence: null,
     dataRetentionScheduleEvidence: null,
     incidentResponseReadinessEvidence: null,
@@ -569,6 +570,7 @@ export const demoDueDiligenceFindings: DueDiligenceFinding[] = [
     complianceCertificationEvidence: null,
     intellectualPropertyAssignmentEvidence: null,
     dataProcessingAgreementEvidence: null,
+    dataroomAccessReviewEvidence: null,
     productionAccessAuditEvidence: null,
     dataRetentionScheduleEvidence: null,
     incidentResponseReadinessEvidence: null,
@@ -632,6 +634,16 @@ export const demoDueDiligenceFindings: DueDiligenceFinding[] = [
     },
     intellectualPropertyAssignmentEvidence: null,
     dataProcessingAgreementEvidence: null,
+    dataroomAccessReviewEvidence: {
+      platform: "Secure virtual data room (VDR)",
+      externalViewerCount: 4,
+      readOnlyViewerCount: 4,
+      auditLogCoverage: "partial",
+      lastReviewDate: "2026-06-08",
+      status: "partial",
+      evidenceArtifact:
+        "VDR permission export with viewer roles, watermark settings, expiring-link register, and access-log review",
+    },
     productionAccessAuditEvidence: {
       system: "Production cloud and database administration plane",
       reviewedEventCount: 36,
@@ -644,9 +656,9 @@ export const demoDueDiligenceFindings: DueDiligenceFinding[] = [
     dataRetentionScheduleEvidence: null,
     incidentResponseReadinessEvidence: null,
     recommendation:
-      "Enable branch protection on main with required PR reviews for `.github/workflows/*`. Pin GitHub Actions to commit SHAs. Add a CI step that diffs workflow files against an allowlist and blocks unapproved changes. Complete counsel disposition for the two copyleft packages before marking the security evidence pack ready. Commission an independent third-party penetration test of the production platform and CI/CD pipeline, with a verified retest of any high or critical findings, before diligence Q&A. Map controls to the SOC 2 Type II trust service criteria and book the external audit window with the selected firm before diligence Q&A. Export production access logs with named actors, accessed objects, timestamps, and ticket linkage; complete the access review and close the shared-admin exception before marking the security evidence pack ready.",
+      "Enable branch protection on main with required PR reviews for `.github/workflows/*`. Pin GitHub Actions to commit SHAs. Add a CI step that diffs workflow files against an allowlist and blocks unapproved changes. Complete counsel disposition for the two copyleft packages before marking the security evidence pack ready. Commission an independent third-party penetration test of the production platform and CI/CD pipeline, with a verified retest of any high or critical findings, before diligence Q&A. Map controls to the SOC 2 Type II trust service criteria and book the external audit window with the selected firm before diligence Q&A. Export production access logs with named actors, accessed objects, timestamps, and ticket linkage; complete the access review and close the shared-admin exception before marking the security evidence pack ready. Move investor-facing materials into a secure VDR with read-only permissions, expiring links, watermarking, and a recurring access-log review before sharing sensitive evidence.",
     executiveOwner: "CISO Office",
-    evidenceArtifact: "Workflow-change control evidence pack with branch-protection screenshot, action pinning register, production-access audit export, and SOC 2 Type II readiness tracker",
+    evidenceArtifact: "Workflow-change control evidence pack with branch-protection screenshot, action pinning register, production-access audit export, VDR permission review, and SOC 2 Type II readiness tracker",
     estimatedRemediationCostUsd: 8500,
     estimatedAnnualRevenueAtRiskUsd: 900000,
     targetRemediationDate: "2026-06-24",
@@ -693,6 +705,7 @@ export const demoDueDiligenceFindings: DueDiligenceFinding[] = [
       evidenceArtifact:
         "Subprocessor register with signed DPA coverage tracker and vendor DSAR/deletion mechanism test log",
     },
+    dataroomAccessReviewEvidence: null,
     productionAccessAuditEvidence: null,
     dataRetentionScheduleEvidence: {
       retentionClasses: [
@@ -763,6 +776,7 @@ export const demoDueDiligenceFindings: DueDiligenceFinding[] = [
     complianceCertificationEvidence: null,
     intellectualPropertyAssignmentEvidence: null,
     dataProcessingAgreementEvidence: null,
+    dataroomAccessReviewEvidence: null,
     productionAccessAuditEvidence: null,
     dataRetentionScheduleEvidence: null,
     incidentResponseReadinessEvidence: {
@@ -825,6 +839,7 @@ export const demoDueDiligenceFindings: DueDiligenceFinding[] = [
     complianceCertificationEvidence: null,
     intellectualPropertyAssignmentEvidence: null,
     dataProcessingAgreementEvidence: null,
+    dataroomAccessReviewEvidence: null,
     productionAccessAuditEvidence: null,
     dataRetentionScheduleEvidence: null,
     incidentResponseReadinessEvidence: null,
@@ -870,6 +885,7 @@ export const demoDueDiligenceFindings: DueDiligenceFinding[] = [
         "PIIA assignment register with per-contributor signature status and counsel confirmatory-assignment tracker",
     },
     dataProcessingAgreementEvidence: null,
+    dataroomAccessReviewEvidence: null,
     productionAccessAuditEvidence: null,
     dataRetentionScheduleEvidence: null,
     incidentResponseReadinessEvidence: null,

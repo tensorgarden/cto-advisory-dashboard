@@ -777,6 +777,31 @@ function DiligenceFindingCard({ finding }: { finding: DueDiligenceFinding }) {
               </dd>
             </div>
           )}
+          {finding.dataroomAccessReviewEvidence && (
+            <div className="flex gap-2">
+              <dt className="min-w-20 font-semibold text-slate-500">
+                Data-room access
+              </dt>
+              <dd>
+                {finding.dataroomAccessReviewEvidence.platform} ·{" "}
+                {finding.dataroomAccessReviewEvidence.readOnlyViewerCount} of{" "}
+                {finding.dataroomAccessReviewEvidence.externalViewerCount}{" "}
+                external viewers read-only · audit logs{" "}
+                {finding.dataroomAccessReviewEvidence.auditLogCoverage} ·{" "}
+                {finding.dataroomAccessReviewEvidence.status.replaceAll("_", " ")} ·{" "}
+                {finding.dataroomAccessReviewEvidence.lastReviewDate
+                  ? `last review ${new Date(
+                      finding.dataroomAccessReviewEvidence.lastReviewDate
+                    ).toLocaleDateString("en-US", {
+                      month: "short",
+                      day: "numeric",
+                      year: "numeric",
+                    })}`
+                  : "review not yet run"} ·{" "}
+                {finding.dataroomAccessReviewEvidence.evidenceArtifact}
+              </dd>
+            </div>
+          )}
           {finding.productionAccessAuditEvidence && (
             <div className="flex gap-2">
               <dt className="min-w-20 font-semibold text-slate-500">

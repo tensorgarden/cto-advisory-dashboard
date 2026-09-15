@@ -224,6 +224,20 @@ export interface ProductionAccessAuditEvidence {
   evidenceArtifact: string;
 }
 
+export type DataroomAccessReviewStatus = "not_reviewed" | "partial" | "verified";
+
+export type DataroomAuditLogCoverage = "none" | "partial" | "complete";
+
+export interface DataroomAccessReviewEvidence {
+  platform: string;
+  externalViewerCount: number;
+  readOnlyViewerCount: number;
+  auditLogCoverage: DataroomAuditLogCoverage;
+  lastReviewDate: string | null;
+  status: DataroomAccessReviewStatus;
+  evidenceArtifact: string;
+}
+
 export type DataRetentionScheduleStatus = "not_started" | "partial" | "verified";
 
 export interface DataRetentionClassSchedule {
@@ -284,6 +298,7 @@ export interface DueDiligenceFinding {
   intellectualPropertyAssignmentEvidence: IntellectualPropertyAssignmentEvidence | null;
   dataProcessingAgreementEvidence: DataProcessingAgreementEvidence | null;
   productionAccessAuditEvidence: ProductionAccessAuditEvidence | null;
+  dataroomAccessReviewEvidence: DataroomAccessReviewEvidence | null;
   dataRetentionScheduleEvidence: DataRetentionScheduleEvidence | null;
   incidentResponseReadinessEvidence: IncidentResponseReadinessEvidence | null;
   recommendation: string;
